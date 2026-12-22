@@ -1,0 +1,19 @@
+<% name = "page[parts_attributes][#{page_part_counter}][related_page_ids][]" %>
+<% row = capture do %>
+  <p data-relations-target="row">
+    <%= select_tag name, relation_options, :id => nil, :"aria-label" => t("page_parts.relation_page_part.related_page") %>
+    <button type="button" data-action="relations#remove"><%= t("remove") %></button>
+  </p>
+<% end %>
+<div class="relations" data-controller="relations">
+  <%= hidden_field_tag name, "", :id => nil %>
+  <% (@page&.related_pages || []).each do |related| %>
+    <p data-relations-target="row">
+      <%= select_tag name, relation_options(related), :id => nil, :"aria-label" => t("page_parts.relation_page_part.related_page") %>
+      <button type="button" data-action="relations#remove"><%= t("remove") %></button>
+    </p>
+  <% end %>
+  <%= row %>
+  <template data-relations-target="blank"><%= row %></template>
+  <p data-relations-target="add"><button type="button" data-action="relations#add"><%= t("page_parts.relation_page_part.add_row") %></button></p>
+</div>
