@@ -58,3 +58,7 @@ Tags, settings, fields and the part's class have their old names.
 To work on the page parts gem beside this one:
 
     bundle config set --local local.radiant_page_parts ../radiant-page-parts-extension
+
+## Acknowledgements
+
+Jan De Poorter wrote the original. Benny Degezelle worked on it after that. Rails 8 version by Dean Satchell.
