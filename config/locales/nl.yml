@@ -1,5 +1,11 @@
 ---
 nl:
+  config:
+    relations:
+      exclude_archive_children: "pagina's onder een archief weglaten"
+  radiant_relations:
+    settings: "Gerelateerde pagina's"
+    about_exclude_archive_children: "Pagina's onder een archiefpagina, zoals oud nieuws, zijn niet te kiezen als gerelateerde pagina"
   page_parts:
     relation_page_part:
       add_row: Relatie toevoegen

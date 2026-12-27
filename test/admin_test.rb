@@ -65,6 +65,16 @@ class AdminTest < ActionDispatch::IntegrationTest
     Object.send(:remove_const, :ArchivePage)
   end
 
+  test "the setting is on Radiant's settings page" do
+    get "/admin/configuration/edit"
+    assert_select "#relations_settings input[type=checkbox][name='config[relations.exclude_archive_children]']:not([checked])"
+    assert_select "#relations_settings label", "Leave Out Pages Below An Archive"
+    put "/admin/configuration", params: { config: { "relations.exclude_archive_children" => "1" } }
+    follow_redirect!
+    assert_select "span#relations_exclude_archive_children", "Yes"
+    assert_equal true, Radiant::Config["relations.exclude_archive_children"]
+  end
+
   test "the admin loads its script" do
     edit
     assert_match %r{"controllers/relations_controller": "/assets/controllers/relations_controller}, response.body

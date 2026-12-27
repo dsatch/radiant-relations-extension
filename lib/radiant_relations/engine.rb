@@ -26,6 +26,17 @@ module RadiantRelations
       [::Admin::PagesController, ::Admin::PagePartsController].each { _1.helper ::RelationsHelper }
       ::Radiant::Config.definitions["relations.exclude_archive_children"] =
         ::Radiant::Config::Definition.new(type: :boolean, default: false)
+      RadiantRelations::Engine.add_admin_regions
+    end
+
+    # The setting, on Radiant's own settings page (Settings → General).
+    ADMIN_REGIONS = [[:show, :config, "radiant_relations/show_settings"], [:edit, :form, "radiant_relations/edit_settings"]].freeze
+
+    def self.add_admin_regions(admin = ::Radiant::AdminUI.instance)
+      ADMIN_REGIONS.each do |view, region, partial|
+        list = admin.configuration.public_send(view)
+        list.add(region, partial) unless list[region].include?(partial)
+      end
     end
   end
 end

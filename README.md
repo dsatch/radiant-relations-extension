@@ -35,7 +35,7 @@ As before, every related page is shown, including one that isn't published.
 * A page with a field `exclude_children_from_relations_target` is offered
   without the pages below it.
 * The setting `relations.exclude_archive_children` does the same for archive
-  pages.
+  pages. It's under Settings → General, in Related pages.
 
 ## Changes from the old extension
 

@@ -1,5 +1,11 @@
 ---
 en:
+  config:
+    relations:
+      exclude_archive_children: "leave out pages below an archive"
+  radiant_relations:
+    settings: "Related pages"
+    about_exclude_archive_children: "Pages below an archive page, such as old news, aren't offered when you choose related pages"
   page_parts:
     relation_page_part:
       add_row: Add new relation
