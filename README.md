@@ -62,3 +62,7 @@ To work on the page parts gem beside this one:
 ## Acknowledgements
 
 Jan De Poorter wrote the original. Benny Degezelle worked on it after that. Rails 8 version by Dean Satchell.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
